@@ -5,6 +5,7 @@ class ContaBancaria{
     private $saldo;
     private $agencia;
     private $conta;
+    private $historico;
 
     public function __construct($titular, $agencia, $conta)
     {
@@ -12,6 +13,9 @@ class ContaBancaria{
         $this -> saldo = 0.0;
         $this -> setAgencia($agencia);
         $this -> setConta($conta);
+        
+        $this -> historico = [];
+
     }
 
     public function setTitular($titular){
@@ -69,6 +73,22 @@ class ContaBancaria{
     return $this -> conta;
     }
 
+    public function setHistorico($tipo, $valor){
+        $this -> historico[] = 
+        ["Tipo" => $tipo,
+        "Valor" => $valor,
+        "Saldo atual" => $this -> consultaSaldo(),
+        "Data" => date("Y-m-d H:i:s"),
+        ];
+}
+
+    public function getHistorico(){
+        foreach ($this -> historico as $transacao){
+            echo "\n Tipo: " . $transacao["Tipo"] . "\n Valor: " . $transacao["Valor"] . "\n Saldo atual: " . $transacao["Saldo atual"] . "\n Data: " . $transacao["Data"] . "\n";
+        }
+    }
+
+
     public function consultaSaldo(){
         echo "Saldo atual: {$this -> getSaldo()} \n";
     }
@@ -84,6 +104,7 @@ class ContaBancaria{
         
         $valorFinal = $this -> getSaldo() - $valor;
         $this -> setSaldo($valorFinal);
+
     }
 
     public function depositarSaldo($valor){
@@ -101,7 +122,13 @@ class ContaBancaria{
     echo "Conta: {$this -> getConta()} \n";
     }
 
-}
+    public function consultaHistorico(){
+        return $this -> getHistorico();
+    }
+
+}  
+
+
 try {
 
     $titular = readline("Digite o nome do titular: ");
@@ -130,12 +157,13 @@ catch (InvalidArgumentException $e) {
     exit;
 }
 
-while ($escolha !== 5){
+while ($escolha !== 6){
     echo "\n1: Consulta saldo.\n";
     echo "2: Depositar dinheiro.\n";
     echo "3: Sacar saldo.\n";
     echo "4: Consulta conta. \n";
-    echo "5: Sair.\n";
+    echo "5: Consulta historico. \n";
+    echo "6: Sair.\n";
     echo "Digita a opcao que deseja: ";
     
     $escolha = (int) trim(fgets(STDIN));
@@ -151,7 +179,10 @@ try {
             $saldo = readline("Digite o valor que deseja depositar: ");
             $titular -> depositarSaldo($saldo);
             $titular -> consultaSaldo();
-        }
+
+            $titular -> setHistorico("Deposito", $saldo);
+    }
+
 
 
     if ($escolha == 3){
@@ -159,6 +190,8 @@ try {
         $titular -> sacarSaldo($saldo);
         echo "Foi sacado {$saldo} do valor da sua conta.";
         $titular -> consultaSaldo();
+
+        $titular -> setHistorico("Saque", $saldo);
     }
 
     if ($escolha == 4){
@@ -167,6 +200,10 @@ try {
     }
 
     if ($escolha == 5){
+        $titular -> consultaHistorico();
+    }
+
+    if ($escolha == 6){
         return;
         }
 
