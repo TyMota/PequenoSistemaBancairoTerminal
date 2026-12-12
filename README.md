@@ -20,7 +20,7 @@ O sistema simula operações bancárias básicas por meio de um menu interativo 
 - [x] Saque de valores.
 - [x] Validação de dados informados.
 - [x] Tratamento de exceções com `try/catch`.
-- [ ] Histórico de transações.
+- [x] Histórico de transações.
 
 ## Regras de negócio
 
