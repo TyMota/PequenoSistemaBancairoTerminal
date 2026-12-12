@@ -130,8 +130,6 @@ catch (InvalidArgumentException $e) {
     exit;
 }
 
-
-}
 while ($escolha !== 5){
     echo "\n1: Consulta saldo.\n";
     echo "2: Depositar dinheiro.\n";
